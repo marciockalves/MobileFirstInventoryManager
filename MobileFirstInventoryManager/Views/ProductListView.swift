@@ -9,8 +9,7 @@ import SwiftUI
 
 struct ProductListView: View {
     @State private var viewModel = ProductListViewModel()
-    @State private var searchText = ""
-    
+       
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -34,26 +33,21 @@ struct ProductListView: View {
                 
             }
             .navigationTitle("Inventário")
-            .searchable(text: $searchText, prompt: "Buscar no Fedora ...")
-            .toolbar {
-                ProductListToolbar(viewModel: viewModel)
-            }
-            .task {
-                await viewModel.loadProducts(reset: true)
-            }
+            
+            .toolbar {ProductListToolbar(viewModel: viewModel)}
+            .task { reload()}
             .refreshable {
-                await viewModel.loadProducts(reset: true)
+                reload()
             }
-            .onChange(of: viewModel.sortBy){
-                Task {
-                    await viewModel.loadProducts(reset: true)
-                }
-            }
-            .onChange(of: viewModel.order){
-                Task {
-                    await viewModel.loadProducts(reset: true)
-                }
+            .onChange(of: viewModel.sortBy) { reload()}
+            .onChange(of: viewModel.order) { reload()}
+          
             }
         }
-    }
+    
+    private func reload() {
+            Task {
+                await viewModel.loadProducts(reset: true)
+            }
+        }
 }

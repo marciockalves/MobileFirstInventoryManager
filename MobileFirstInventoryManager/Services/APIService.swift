@@ -174,16 +174,26 @@ class APIService {
         
     }
     
-    nonisolated func fetchProducts(page: Int, size: Int, sortBy: String) async throws -> ProductPaginationResponse {
+    nonisolated func fetchProducts(page: Int, size: Int, sortBy: String, order: String, search: String?) async throws -> ProductPaginationResponse {
         var components = URLComponents(string: "\(APIConfig.baseURL)/products")!
         
-        components.queryItems = [
+        var listOfParameters: [URLQueryItem] = [
             URLQueryItem(name: "page", value: "\(page)"),
             URLQueryItem(name: "size", value: "\(size)"),
-            URLQueryItem(name: "sortBy", value: sortBy)
+            URLQueryItem(name: "sort_by", value: sortBy),
+            URLQueryItem(name: "order", value: order),
+            
         ]
         
-        let (data, response) = try await URLSession.shared.data(from: components.url!)
+        if let term = search?.trimmingCharacters(in: .whitespacesAndNewlines), !term.isEmpty {
+            listOfParameters.append(URLQueryItem(name: "search", value: term))
+        }
+        
+        components.queryItems = listOfParameters
+        
+        guard let url = components.url else {throw URLError(.badURL)}
+        
+        let (data, _) = try await URLSession.shared.data(from: url)
         return try JSONDecoder().decode(ProductPaginationResponse.self, from: data)
         
     }

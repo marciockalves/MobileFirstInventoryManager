@@ -21,8 +21,8 @@ struct ProductListToolbar: ToolbarContent {
                     sortButton(title: "Estoque", icon: "box.truck", tag: "stock_quantity")
                 }
                 Section("Ordernar por") {
-                    sortButton(title: "Crescent", icon: "arrow.up", tag: "asc")
-                    sortButton(title: "Decrescent", icon: "arrow.down", tag: "desc")
+                    orderButton(title: "Crescent", icon: "arrow.up", tag: "asc")
+                    orderButton(title: "Decrescent", icon: "arrow.down", tag: "desc")
                 }
             }  label: {
                 Image(systemName: "line.3.horizontal.decrease.circle")

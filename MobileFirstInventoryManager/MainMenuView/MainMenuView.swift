@@ -53,7 +53,7 @@ struct MainMenuView: View {
                     
                 }
                 
-                NavigationLink(destination: Text("Configurações da API em breve...")) {
+                NavigationLink(destination: SettingsView()) {
                     MenuCard(title: "Ajustes", icon: "gearshape.fill", color: .gray)
                 }
             }

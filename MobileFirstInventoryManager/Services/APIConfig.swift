@@ -6,10 +6,11 @@
 //
 
 import Foundation
+import SwiftUI
 
 enum APIConfig {
-    nonisolated static let host = "192.168.0.138"
-    nonisolated static let port = "8000"
+    @AppStorage("server_host") static var host = "192.168.0.138"
+    @AppStorage("server_port") static var port = "8000"
     
     nonisolated  static var baseURL: String {
         "http://\(host):\(port)/api/v1"

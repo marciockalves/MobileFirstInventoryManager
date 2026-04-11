@@ -1,0 +1,19 @@
+# --- Xcode ---
+build/
+DerivedData/
+*.moved-aside
+*.xcuserstate
+*.xcuserdatad/
+
+# --- Swift Package Manager ---
+.build/
+.swiftpm/
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Vapor / Backend ---
+.env
+.env.*
